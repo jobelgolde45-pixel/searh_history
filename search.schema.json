@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/search_histories.json",
+  "title": "SearchHistory",
+  "type": "array",
+  "required": [
+    "id",
+    "search_term"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Primary key, auto-incremented"
+    },
+    "user_id": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Associated user ID (nullable)"
+    },
+    "search_term": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Search keyword or phrase"
+    },
+    "context": {
+      "type": ["string", "null"],
+      "maxLength": 255,
+      "description": "Optional search context"
+    },
+    "created_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Record last update timestamp"
+    }
+  },
+  "additionalProperties": false
+}
